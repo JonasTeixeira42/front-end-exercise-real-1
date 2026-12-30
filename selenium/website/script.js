@@ -13,4 +13,31 @@ document.addEventListener("DOMContentLoaded", function () {
   //    - Check if the length of the value in "nameInput" is greater than 8 and the value in "ageInput" is between 4 and 99 (inclusive)
   //      - If true, set the display style of "formMessage" to 'block'
   //      - If false, display an alert with the message 'Invalid input. Please check your name and age.'
+  const revealButton = document.getElementById("revealButton");
+  const hiddenContent = document.getElementById("hiddenContent");
+  const sampleForm = document.getElementById("sampleForm");
+  const formMessage = document.getElementById("formMessage");
+
+  revealButton.addEventListener("click", function () {
+    hiddenContent.style.display = "block";
+  });
+
+  sampleForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const nameInput = document.getElementById("name");
+    const ageInput = document.getElementById("age");
+
+    if (
+      nameInput.value.length > 8 &&
+      ageInput.value >= 4 &&
+      ageInput.value <= 99
+    ) {
+      formMessage.style.display = "block";
+
+      return;
+    }
+
+    alert("Invalid input. Please check your name and age.");
+  });
 });

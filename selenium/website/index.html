@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
     <!-- Set the title of html page as 'Web UI Testing - 2'-->
+    <title>Web UI Testing - 2</title>
   </head>
   <body>
     <header>
@@ -15,13 +16,28 @@
       <section id="section1">
         <p>This is Section 1 content. Click the button to reveal more:</p>
         <!-- Create a button with the id "revealButton" -->
+        <button type="button" id="revealButton">Reveal Hidden Content</button>
 
         <!-- Create a div with the id "hiddenContent" and class "hidden" -->
+        <div id="hiddenContent" class="hidden">
+          <p>
+            This is the hidden content that will be revealed when the button is
+            clicked.
+          </p>
+        </div>
       </section>
 
       <!-- Create Section 2 with id "section2", a heading "Section 2" 
             and an unordered list containing three items with anchor tags 
             items - Item 1, Item 2, Item 3-->
+      <section class="section2">
+        <h2>Section 2</h2>
+        <ul>
+          <li><a href="#">Item 1</a></li>
+          <li><a href="#">Item 2</a></li>
+          <li><a href="#">Item 3</a></li>
+        </ul>
+      </section>
 
       <section id="section3">
         <h2>Section 3 - Form</h2>
@@ -36,10 +52,35 @@
                 - Age input: ID "age", class "age" type "number"
             -->
 
+        <form id="sampleForm">
+          <label for="name">Name:</label>
+          <input
+            type="text"
+            id="name"
+            class="name"
+            name="name"
+            required
+            minlength="8"
+          />
+          <br />
+          <label for="age">Age:</label>
+          <input
+            type="number"
+            id="age"
+            class="age"
+            name="age"
+            required
+            min="4"
+            max="99"
+          />
+          <br />
+          <button type="submit">Submit</button>
+        </form>
         <p id="formMessage" class="hidden">Form submitted successfully!</p>
       </section>
     </main>
 
     <!-- Include your JavaScript file for handling interactions -->
+    <script src="script.js"></script>
   </body>
 </html>
