@@ -27,16 +27,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const nameInput = document.getElementById("name");
     const ageInput = document.getElementById("age");
+    const age = Number(ageInput.value);
 
     if (
       nameInput.value.length > 8 &&
-      ageInput.value >= 4 &&
-      ageInput.value <= 99
+      age >= 4 &&
+      age <= 99 &&
+      Number.isInteger(age)
     ) {
       formMessage.style.display = "block";
 
+      sampleForm.reset();
+
       return;
     }
+
+    formMessage.style.display = "none";
 
     alert("Invalid input. Please check your name and age.");
   });

@@ -30,7 +30,7 @@
       <!-- Create Section 2 with id "section2", a heading "Section 2" 
             and an unordered list containing three items with anchor tags 
             items - Item 1, Item 2, Item 3-->
-      <section class="section2">
+      <section id="section2">
         <h2>Section 2</h2>
         <ul>
           <li><a href="#">Item 1</a></li>
@@ -52,16 +52,9 @@
                 - Age input: ID "age", class "age" type "number"
             -->
 
-        <form id="sampleForm">
+        <form id="sampleForm" novalidate>
           <label for="name">Name:</label>
-          <input
-            type="text"
-            id="name"
-            class="name"
-            name="name"
-            required
-            minlength="8"
-          />
+          <input type="text" id="name" class="name" name="name" minlength="9" />
           <br />
           <label for="age">Age:</label>
           <input
@@ -69,7 +62,6 @@
             id="age"
             class="age"
             name="age"
-            required
             min="4"
             max="99"
           />
